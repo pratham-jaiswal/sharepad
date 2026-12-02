@@ -13,23 +13,23 @@
   "author": "Pratham Jaiswal (MaxxDevs)",
   "license": "AGPL-3.0-only",
   "dependencies": {
-    "@mdxeditor/editor": "^4.3.4",
+    "@mdxeditor/editor": "^4.5.0",
     "@sentry/cli": "^3.8.2",
-    "@sentry/nextjs": "^11.10.0",
-    "@uiw/codemirror-theme-github": "^4.25.12",
+    "@sentry/nextjs": "^11.23.0",
+    "@uiw/codemirror-theme-github": "^4.25.14",
     "bcryptjs": "^3.0.3",
-    "docx": "^9.15.0",
+    "docx": "^9.16.2",
     "jsonwebtoken": "^9.0.3",
-    "lucide-react": "^1.66.0",
-    "marked": "^18.1.2",
+    "lucide-react": "^1.86.0",
+    "marked": "^18.4.0",
     "modern-screenshot": "^4.7.0",
-    "mongoose": "^9.11.4",
-    "next": "^16.4.3",
+    "mongoose": "^9.13.1",
+    "next": "^16.4.6",
     "pdf-lib": "^1.17.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "resend": "^6.37.0",
-    "sanitize-html": "^2.18.1",
+    "resend": "^6.41.0",
+    "sanitize-html": "^2.18.2",
     "sonner": "^2.0.8",
     "zod": "^4.6.7"
   },
@@ -38,6 +38,6 @@
     "minimatch": "^11.0.1"
   },
   "devDependencies": {
-    "@next/eslint-plugin-next": "^16.4.3"
+    "@next/eslint-plugin-next": "^16.4.6"
   }
 }
