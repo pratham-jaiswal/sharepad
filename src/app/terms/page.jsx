@@ -19,11 +19,11 @@ export default function TermsPage() {
         </p>
 
         <p>
-          By accessing and using SharePad, you agree to be bound by these Terms
-          of Service. If you do not agree to these terms, you must not use
-          SharePad. We reserve the right to modify these terms at any time.
-          Continued use after modification constitutes your acceptance of the
-          updated terms.
+          By accessing or using SharePad, you agree to these Terms of Service.
+          If you do not agree, do not use the service. We may update these Terms
+          by posting a revised version here. The updated date below identifies
+          the latest version; material changes will be communicated through the
+          service where reasonably practicable.
         </p>
       </section>
 
@@ -160,23 +160,28 @@ export default function TermsPage() {
         <h2>7. Privacy and Data Protection</h2>
         <p>
           <strong>Personal Data:</strong> SharePad does not require user
-          accounts or intentionally collect personal information during normal
-          use of the service. If you contact us through the contact form, we
-          collect the information you provide (such as your name, email address,
-          and message) solely to respond to your inquiry.
+          accounts. Hosting and technical diagnostics may process IP addresses,
+          request metadata, and error or performance information for reliability
+          and abuse prevention. If you use the contact form, we process the
+          information you provide to respond to you. See the{" "}
+          <a href="/privacy" className="inline-link">
+            Privacy Policy
+          </a>{" "}
+          for details.
         </p>
         <p>
           <strong>Pad Content Storage:</strong> Pad content is stored on our
           servers for the duration that the pad is active. Public pads may be
           visible to anyone with the URL. Protected pads are encrypted on your
-          device (client-side), and only you can decrypt the content.
+          device (client-side). The service uses the password to verify access,
+          but does not use it to decrypt stored pad content.
         </p>
         <p>
           <strong>Server and Administrator Access:</strong> For public pads,
           server administrators may access content for maintenance, security, or
-          compliance reasons. For protected pads encrypted with your password,
-          administrators cannot read your content even if they access the
-          database.
+          compliance reasons. Protected pad content is stored as ciphertext;
+          the service verifies the password but does not use it to decrypt the
+          stored content.
         </p>
         <p>
           <strong>Automatic Expiry:</strong> All pads are automatically deleted
@@ -191,10 +196,11 @@ export default function TermsPage() {
           data loss or server failure, your pads may be permanently lost.
         </p>
         <p>
-          <strong>Cookies and Sessions:</strong> We use HTTP-only cookies to
-          manage sessions for protected pads. These cookies are not accessible
-          to JavaScript and are used only for authentication purposes. You can
-          clear cookies to end your session at any time.
+          <strong>Cookies and Sessions:</strong> Protected-pad sessions use
+          HTTP-only cookies that expire after 12 hours and can be cleared
+          sooner by locking the pad. A separate theme-preference cookie and
+          local storage remember the theme you select. See the Privacy Policy
+          for details.
         </p>
       </section>
 
@@ -227,14 +233,15 @@ export default function TermsPage() {
           <li>
             <strong>Session Management:</strong> Access to protected pads is
             managed via HTTP-only session cookies. These cookies are
-            automatically cleared when you close the tab (on browser close) or
-            manually lock the pad.
+            valid for up to 12 hours and can be cleared sooner by manually
+            locking the pad.
           </li>
           <li>
             <strong>Your Responsibility:</strong> You are responsible for
             protecting your pad password. Do not share it with untrusted
-            parties. SharePad does not store or transmit your plaintext
-            password—only a hashed verifier for authentication.
+            parties. The password is submitted to the service for
+            authentication, but is not stored in plaintext; SharePad keeps a
+            hashed verifier.
           </li>
         </ul>
       </section>
@@ -289,9 +296,9 @@ export default function TermsPage() {
           <li>Loss of profits, revenue, data, or business opportunities.</li>
         </ul>
         <p>
-          IN NO EVENT SHALL SHAREPAD'S TOTAL LIABILITY EXCEED $0 (ZERO DOLLARS).
-          SOME JURISDICTIONS DO NOT ALLOW LIMITATIONS ON LIABILITY, SO THIS
-          RESTRICTION MAY NOT APPLY TO YOU.
+          The exclusions above apply only to the maximum extent permitted by
+          applicable law. Nothing in these Terms excludes liability that cannot
+          lawfully be excluded or limited.
         </p>
       </section>
 
@@ -364,7 +371,7 @@ export default function TermsPage() {
           with the laws of India, without regard to its conflict of law
           principles. Any dispute arising out of or relating to these Terms or
           the use of SharePad shall be subject to the exclusive jurisdiction of
-          the courts located in Kolkata, West Bengal, India.
+          the courts in India.
         </p>
       </section>
 
@@ -409,7 +416,7 @@ export default function TermsPage() {
           fontSize: "0.9rem",
         }}
       >
-        <strong>Last Updated:</strong> June 27, 2026
+        <strong>Last Updated:</strong> December 27, 2026
       </p>
     </article>
   );

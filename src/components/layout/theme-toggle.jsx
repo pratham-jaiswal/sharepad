@@ -1,9 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { useSlidingIndicator } from "@/components/layout/use-sliding-indicator";
 
 export function ThemeToggle({ initialTheme = "system" }) {
   const [theme, setTheme] = useState(initialTheme);
+  const { containerRef, indicatorRef } = useSlidingIndicator(
+    'button[aria-pressed="true"]',
+    theme,
+  );
 
   function persistTheme(next) {
     const maxAge = 60 * 60 * 24 * 365;
@@ -27,7 +32,17 @@ export function ThemeToggle({ initialTheme = "system" }) {
   }
 
   return (
-    <div className="theme-toggle" role="tablist" aria-label="Theme selector">
+    <div
+      className="theme-toggle"
+      role="group"
+      aria-label="Color theme"
+      ref={containerRef}
+    >
+      <span
+        ref={indicatorRef}
+        className="theme-active-indicator"
+        aria-hidden="true"
+      />
       <button
         type="button"
         className={`theme-btn ${theme === "light" ? "active" : ""}`}

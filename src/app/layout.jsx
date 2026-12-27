@@ -90,18 +90,15 @@ export default async function RootLayout({ children }) {
             <span>© 2023–{new Date().getFullYear()} SharePad</span>
 
             <span className="footer-builtby">
-              Built by Pratham Jaiswal (MaxxDevs)
+              by Pratham Jaiswal (MaxxDevs)
             </span>
-          </p>
 
-          <p>Share, edit, repeat.</p>
-          <p>
-            <a
+            <a className="footer-support"
               href="https://www.patreon.com/collection/1819237"
               target="_blank"
               rel="noopener noreferrer"
             >
-              🍰 Support Me
+              Support Me
             </a>
           </p>
         </footer>

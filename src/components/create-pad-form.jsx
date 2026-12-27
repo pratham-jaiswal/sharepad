@@ -44,7 +44,14 @@ export function CreatePadForm() {
 
   function handleJoin(event) {
     event.preventDefault();
-    const cleaned = joinSlug.trim().toLowerCase();
+    let cleaned = joinSlug.trim().toLowerCase();
+    try {
+      const path = new URL(cleaned, window.location.origin).pathname;
+      cleaned = decodeURIComponent(path.split("/").filter(Boolean).at(-1) || "");
+    } catch {
+      cleaned = cleaned.replace(/^\/+|\/+$/g, "");
+    }
+
     if (cleaned.length < 6) {
       toast.error("Pad ID must be at least 6 characters.");
       return;
@@ -55,13 +62,8 @@ export function CreatePadForm() {
   return (
     <section className="hero">
       <div className="hero-copy">
-        <p className="eyebrow">Share fast. Collaborate cleanly.</p>
-        <h1>Markdown pads built for instant teamwork.</h1>
-        <p>
-          Create a secure pad in seconds, share the link, and edit together with
-          autosave. Pads expire after the configured inactivity period since
-          their last access.
-        </p>
+        <h1>Markdown notes, shared in seconds.</h1>
+        <p>No account needed. Add a password to encrypt a pad in your browser.</p>
       </div>
 
       <div className="hero-forms">
@@ -88,21 +90,23 @@ export function CreatePadForm() {
             />
           </label>
           <button disabled={loading} type="submit">
-            {loading ? "Creating..." : "Create Pad"}
+            {loading ? "Creating..." : "Create"}
           </button>
         </form>
 
         <form className="card stack join-card" onSubmit={handleJoin}>
           <h2>Open an existing pad</h2>
           <label>
-            Enter pad ID
+            Pad ID or link
             <input
               value={joinSlug}
+              required
+              minLength={6}
               onChange={(e) => setJoinSlug(e.target.value)}
-              placeholder={`meet-notes-${date.toLocaleDateString('en-CA')}`}
+              placeholder="Paste a pad ID or link"
             />
           </label>
-          <button type="submit">Open Pad</button>
+          <button type="submit">Open</button>
         </form>
       </div>
     </section>

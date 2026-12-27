@@ -4,7 +4,7 @@ import { generateMetadata } from "@/lib/seo";
 export const metadata = generateMetadata({
   title: "Privacy Policy | SharePad",
   description:
-    "SharePad privacy policy describing what data is collected, how it is used, and how protected pads work.",
+    "Learn what information SharePad processes, why it is used, and how long pads remain available.",
   path: "/privacy",
 });
 
@@ -12,168 +12,153 @@ export default function PrivacyPage() {
   return (
     <article className="card prose">
       <h1>Privacy Policy</h1>
+      <p>
+        This policy explains how SharePad handles information when you use the
+        service. SharePad does not require an account and does not use
+        advertising or behavioral analytics. We do use limited technical
+        diagnostics and abuse-prevention measures to operate the service.
+      </p>
 
       <section>
-        <h2>1. Introduction</h2>
+        <h2>1. Who operates SharePad</h2>
         <p>
-          This Privacy Policy explains how SharePad collects, uses, and protects
-          information when you use the service. By using SharePad, you
-          acknowledge the practices described in this Privacy Policy.
-        </p>
-        <p>
-          SharePad is designed to minimize data collection and protect your
-          content. We do not require user accounts, and we do not use
-          advertising or behavioral analytics to track your browsing behavior.
-          We do use technical monitoring and diagnostics tools to detect errors,
-          monitor service performance, and improve the reliability of SharePad.
+          SharePad is built and maintained by Pratham Jaiswal (MaxxDevs), who
+          operates the service. For privacy questions or requests, use the{" "}
+          <Link href="/contact">Contact</Link> page.
         </p>
       </section>
 
       <section>
-        <h2>2. Who We Are</h2>
+        <h2>2. Information processed</h2>
+        <ul>
+          <li>
+            <strong>Pad information:</strong> URL slug, Markdown content,
+            timestamps, and expiry information. Public pad content can be read
+            by anyone who has its link.
+          </li>
+          <li>
+            <strong>Password-protected pads:</strong> The browser encrypts pad
+            content before upload. The server stores ciphertext and a password
+            verifier; the plaintext password is not stored. Passwords cannot be
+            recovered. The service can still process the slug, encrypted data,
+            and technical request information.
+          </li>
+          <li>
+            <strong>Contact messages:</strong> If you use the contact form, we
+            process the name, email address, and message you submit so we can
+            respond. The message is sent using Resend, our email delivery
+            provider.
+          </li>
+          <li>
+            <strong>Technical and security data:</strong> Hosting and
+            diagnostics providers may process IP address, request and device
+            metadata, timestamps, error details, and performance data. IP
+            addresses are also used by application rate limits to reduce abuse.
+            Browser error monitoring is configured not to automatically attach
+            user PII. We do not intentionally send pad contents or passwords to
+            diagnostics providers.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Why we use information</h2>
         <p>
-          In this Privacy Policy, "SharePad", "we", "our", and "us" refer to the
-          operator of SharePad.
+          We use pad information to provide the notepad and sharing features;
+          technical data to keep the service reliable, secure, and resistant to
+          abuse; and contact details to reply to messages. Depending on the
+          applicable law, these activities are needed to provide the service you
+          request and/or are based on our legitimate interests in operating and
+          protecting SharePad. We do not use this information for targeted ads
+          or behavioral profiling.
         </p>
       </section>
 
       <section>
-        <h2>3. Information We Collect</h2>
-
+        <h2>4. Cookies and local storage</h2>
         <p>
-          The only personal information SharePad intentionally collects is the
-          information you voluntarily provide through the contact form, such as
-          your name, email address, and message.
-        </p>
-
-        <p>
-          Contact form submissions are used only to respond to your inquiry.
-          They are sent through an email delivery service and are not used for
-          advertising, analytics, or user profiling.
-        </p>
-
-        <p>
-          Like most websites, our hosting provider may temporarily process
-          technical information such as IP addresses in server logs for
-          security, troubleshooting, and abuse prevention. We do not use this
-          information to identify users or build profiles.
-        </p>
-
-        <p>
-          To help operate and improve the service, we may collect technical
-          diagnostic information such as browser type, operating system, request
-          metadata, timestamps, stack traces, log messages, and performance
-          metrics. This information is used solely for debugging, security,
-          monitoring, and improving the service. We make reasonable efforts to
-          avoid collecting pad contents, passwords, or other sensitive
-          information through these diagnostics.
+          SharePad uses a theme-preference cookie and local storage to remember
+          your selected light, dark, or system theme. The cookie can last up to
+          one year. Password-protected pads use an HTTP-only cookie for access
+          sessions; it expires after 12 hours and can be cleared sooner by
+          locking the pad. These cookies support features you choose to use.
+          SharePad does not set advertising cookies or use cookies for
+          behavioral analytics.
         </p>
       </section>
 
       <section>
-        <h2>4. Theme Preferences</h2>
-
+        <h2>5. Storage and deletion</h2>
         <p>
-          SharePad stores your selected theme preference locally in your browser
-          so it can remember your preferred appearance between visits. This
-          information never leaves your device.
+          Pad data is stored in the service database. Pads are set to expire
+          after the configured inactivity period (365 days by default), and
+          database expiry cleanup may occur after that time rather than at the
+          exact moment. SharePad is not a permanent backup; keep your own copy
+          of important information. Contact us if you need help with a privacy
+          request or a pad removal request.
+        </p>
+        <p>
+          Contact messages and technical diagnostics are retained by SharePad
+          and its providers for the time needed to handle the request, maintain
+          security and reliability, and meet applicable obligations. Exact
+          provider log-retention periods depend on provider and deployment
+          settings.
         </p>
       </section>
 
       <section>
-        <h2>5. Protected Pads and Session Cookies</h2>
-
+        <h2>6. Service providers</h2>
         <p>
-          Protected pads use HTTP-only session cookies to keep you authenticated
-          after unlocking a pad. These cookies cannot be accessed by JavaScript
-          and are used solely for authentication.
-        </p>
-
-        <p>
-          For password-protected pads, content is encrypted in your browser
-          before it is sent to the server. The server stores only encrypted
-          content and cannot decrypt it without the correct password. Your
-          password is never stored in plaintext and is never used by our servers
-          to decrypt your content.
+          SharePad uses infrastructure providers for hosting and database
+          services, Sentry for error and performance diagnostics, and Resend
+          for contact email delivery. They process information to provide those
+          services. Their processing may occur in countries other than yours;
+          the safeguards and locations depend on the providers and deployment
+          configuration.
         </p>
       </section>
 
       <section>
-        <h2>6. Pad Content and Retention</h2>
-
+        <h2>7. Your choices and rights</h2>
         <p>
-          SharePad stores pad content so it can be shared and loaded. Public
-          pads are accessible to anyone with the link, while password-protected
-          pads store only encrypted content.
-        </p>
-
-        <p>
-          Pads are automatically deleted after the configured inactivity period
-          since their last access. Although we make reasonable efforts to
-          preserve data during that period, SharePad should not be relied upon
-          as your sole backup.
+          You can change or clear your theme preference in your browser and end
+          a protected-pad session by locking the pad or clearing its cookies.
+          Depending on where you live, you may also have rights to request
+          access, correction, deletion, restriction, objection, or a copy of
+          personal data, and to complain to your data protection authority. To
+          make a request, use the <Link href="/contact">Contact</Link> page.
+          We may need enough information to verify and respond to the request.
         </p>
       </section>
 
       <section>
-        <h2>7. Third-Party Services</h2>
-
+        <h2>8. Children</h2>
         <p>
-          SharePad relies on third-party infrastructure providers, such as
-          hosting, email delivery, and technical monitoring providers, to
-          operate and maintain the service. These providers process only the
-          information necessary to provide their services.
-        </p>
-
-        <p>
-          SharePad does not use advertising services or behavioral analytics to
-          profile users or deliver targeted advertising.
+          SharePad is not designed for children under 13. If you believe a child
+          has provided personal information through the contact form, please
+          contact us so we can review the request.
         </p>
       </section>
 
       <section>
-        <h2>8. Your Choices</h2>
-
+        <h2>9. Changes to this policy</h2>
         <p>
-          You may stop using SharePad at any time. For password-protected pads,
-          you can end your authenticated session by locking the pad or clearing
-          your browser cookies.
+          We may update this policy when our practices or applicable
+          requirements change. We will post the revised policy here and update
+          the date below.
         </p>
       </section>
 
       <section>
-        <h2>9. Changes to This Privacy Policy</h2>
-
+        <h2>10. Contact</h2>
         <p>
-          We may update this Privacy Policy from time to time. Any changes will
-          be posted on this page, and the "Last Updated" date below will be
-          revised accordingly. Your continued use of SharePad after any changes
-          become effective constitutes your acceptance of the updated Privacy
-          Policy.
+          For privacy questions or requests, use the <Link href="/contact">Contact</Link>
+          page.
         </p>
       </section>
 
-      <section>
-        <h2>10. Contact Us</h2>
-
-        <p>
-          If you have questions about this Privacy Policy or SharePad's privacy
-          practices, please use the{" "}
-          <Link href="/contact" className="inline-link">
-            contact page
-          </Link>
-          .
-        </p>
-      </section>
-
-      <p
-        style={{
-          marginTop: "2rem",
-          color: "var(--text-soft)",
-          fontSize: "0.9rem",
-        }}
-      >
-        <strong>Last Updated:</strong> June 27, 2026
+      <p style={{ marginTop: "2rem", color: "var(--text-soft)", fontSize: "0.9rem" }}>
+        <strong>Last updated:</strong> December 27, 2026
       </p>
     </article>
   );
