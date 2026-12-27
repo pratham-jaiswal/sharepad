@@ -82,19 +82,6 @@ export default async function RootLayout({ children }) {
         >
           {JSON.stringify(jsonLd)}
         </Script>
-        <a
-          href="https://www.patreon.com/collection/1819237"
-          target="_blank"
-          rel="noopener"
-          id="floating-patreon-btn"
-          aria-label="Support Me on Patreon"
-        >
-          <img
-            width="20px"
-            src="https://res.cloudinary.com/dhzmockpa/image/upload/v1745674680/PATREON_SYMBOL_1_BLACK_RGB_trsdty.svg"
-            alt="Support Me on Patreon"
-          />
-        </a>
         <Navbar initialTheme={initialTheme} />
         <AppToaster />
         <main className="container page">{children}</main>
@@ -108,6 +95,15 @@ export default async function RootLayout({ children }) {
           </p>
 
           <p>Share, edit, repeat.</p>
+          <p>
+            <a
+              href="https://www.patreon.com/collection/1819237"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              🍰 Support Me
+            </a>
+          </p>
         </footer>
       </body>
     </html>

@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { setPadKeyMaterial } from "@/lib/client-secret-store";
 import { createKeyMaterialFromPassword } from "@/lib/crypto-client";
 
-export function UnlockForm({ slug }) {
+export function UnlockForm({ slug, onUnlocked }) {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -23,20 +23,19 @@ export function UnlockForm({ slug }) {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Unlock failed.");
 
-      const padRes = await fetch(`/api/pads/${slug}`, { method: "GET" });
-      if (!padRes.ok) throw new Error("Unable to load encrypted pad metadata.");
-      const padData = await padRes.json();
-      const salt = padData?.encryptedPayload?.salt || null;
-      const iterations = padData?.encryptedPayload?.kdf?.iterations || 600000;
       const keyMaterial = await createKeyMaterialFromPassword(
         password,
-        salt,
-        iterations,
+        data.keyDerivation?.salt || null,
+        data.keyDerivation?.iterations || 600_000,
       );
       setPadKeyMaterial(slug, keyMaterial);
+      if (onUnlocked) {
+        onUnlocked();
+      } else {
+        router.refresh();
+      }
 
       toast.success("Pad unlocked.");
-      router.refresh();
     } catch (err) {
       toast.error(err.message);
     } finally {
@@ -52,6 +51,7 @@ export function UnlockForm({ slug }) {
         Password
         <input
           type="password"
+          autoFocus
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required

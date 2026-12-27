@@ -18,6 +18,9 @@ export function CreatePadForm() {
   async function onSubmit(event) {
     event.preventDefault();
     setLoading(true);
+    const keyMaterialPromise = password.trim()
+      ? createKeyMaterialFromPassword(password)
+      : null;
     try {
       const res = await fetch("/api/pads", {
         method: "POST",
@@ -27,7 +30,7 @@ export function CreatePadForm() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to create pad.");
       if (password.trim()) {
-        const keyMaterial = await createKeyMaterialFromPassword(password);
+        const keyMaterial = await keyMaterialPromise;
         setPadKeyMaterial(data.slug, keyMaterial);
       }
       toast.success("Pad created.");

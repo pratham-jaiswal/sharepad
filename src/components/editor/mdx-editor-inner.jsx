@@ -175,6 +175,7 @@ export function MDXEditorInner({
   return (
     <MDXEditor
       ref={editorRef}
+      autoFocus={{ defaultSelection: "rootEnd" }}
       spellCheck={false}
       markdown={markdown}
       onChange={(value) => {

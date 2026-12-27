@@ -11,6 +11,7 @@ import {
   clearPadKeyMaterial,
   getPadKeyMaterial,
 } from "@/lib/client-secret-store";
+import { UnlockForm } from "@/components/unlock-form";
 
 function EditorLoadingSkeleton() {
   return (
@@ -47,9 +48,8 @@ export function MarkdownEditor({
   );
   const [status, setStatus] = useState("Saved");
   const [ready, setReady] = useState(!isProtected);
-  const [waitingMessage, setWaitingMessage] = useState(
-    isProtected ? "Preparing secure session..." : "",
-  );
+  const [needsUnlock, setNeedsUnlock] = useState(false);
+  const [keyCheckVersion, setKeyCheckVersion] = useState(0);
   const [expiresAt, setExpiresAt] = useState(
     initialExpiresAt ? new Date(initialExpiresAt) : null,
   );
@@ -124,20 +124,15 @@ export function MarkdownEditor({
   useEffect(() => {
     if (!isProtected) return;
     const payload = initialEncryptedPayload;
-    if (!payload?.ciphertext) {
-      setReady(true);
+    const keyMaterial = getPadKeyMaterial(slug);
+    if (!keyMaterial) {
+      setNeedsUnlock(true);
       return;
     }
 
-    const keyMaterial = getPadKeyMaterial(slug);
-    if (!keyMaterial) {
-      setWaitingMessage("Session locked. Redirecting to unlock...");
-      fetch(`/api/pads/${slug}/lock`, {
-        method: "POST",
-        keepalive: true,
-      }).finally(() => {
-        window.location.replace(window.location.pathname);
-      });
+    setNeedsUnlock(false);
+    if (!payload?.ciphertext) {
+      setReady(true);
       return;
     }
 
@@ -153,16 +148,11 @@ export function MarkdownEditor({
         setReady(true);
       } catch {
         toast.error("Unable to decrypt this pad with current password.");
-        setWaitingMessage("Unable to decrypt. Redirecting to unlock...");
-        fetch(`/api/pads/${slug}/lock`, {
-          method: "POST",
-          keepalive: true,
-        }).finally(() => {
-          window.location.replace(window.location.pathname);
-        });
+        clearPadKeyMaterial(slug);
+        setNeedsUnlock(true);
       }
     })();
-  }, [isProtected, initialEncryptedPayload, slug]);
+  }, [isProtected, initialEncryptedPayload, slug, keyCheckVersion]);
 
   useEffect(() => {
     if (!isProtected) return;
@@ -181,6 +171,27 @@ export function MarkdownEditor({
     return () => window.removeEventListener("pagehide", lock);
   }, [slug, isProtected]);
 
+  if (isProtected && needsUnlock) {
+    return (
+      <UnlockForm
+        slug={slug}
+        onUnlocked={() => {
+          setNeedsUnlock(false);
+          setReady(false);
+          setKeyCheckVersion((version) => version + 1);
+        }}
+      />
+    );
+  }
+
+  if (isProtected && !ready) {
+    return (
+      <section className="card stack" aria-live="polite" aria-busy="true">
+        <p>Preparing secure pad…</p>
+      </section>
+    );
+  }
+
   return (
     <section className="editor-shell">
       <div className="editor-head">
@@ -193,24 +204,16 @@ export function MarkdownEditor({
 
       <div className="editor-grid mdx-only">
         <div className="mdx-wrapper">
-          {ready ? (
-            <>
-              <MDXEditorInner
-                markdown={markdown}
-                setMarkdown={setMarkdown}
-                dirtyRef={dirtyRef}
-                slug={slug}
-                onReady={() => setEditorLoaded(true)}
-              />
-              {!editorLoaded && (
-                <div className="editor-loading-overlay">
-                  <EditorLoadingSkeleton />
-                </div>
-              )}
-            </>
-          ) : (
-            <div style={{ padding: "1rem", color: "var(--text-soft)" }}>
-              {waitingMessage}
+          <MDXEditorInner
+            markdown={markdown}
+            setMarkdown={setMarkdown}
+            dirtyRef={dirtyRef}
+            slug={slug}
+            onReady={() => setEditorLoaded(true)}
+          />
+          {!editorLoaded && (
+            <div className="editor-loading-overlay">
+              <EditorLoadingSkeleton />
             </div>
           )}
         </div>

@@ -24,5 +24,12 @@ export async function POST(request, { params }) {
 
   await setPadAccessCookie(slug);
   await touchPadAccess(slug);
-  return NextResponse.json({ ok: true, requiresPassword: true });
+  return NextResponse.json({
+    ok: true,
+    requiresPassword: true,
+    keyDerivation: {
+      salt: pad.encryptedPayload?.salt || null,
+      iterations: pad.encryptedPayload?.kdf?.iterations || 600_000,
+    },
+  });
 }
