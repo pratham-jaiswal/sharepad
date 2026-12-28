@@ -61,12 +61,13 @@ export default async function RootLayout({ children }) {
         <Script id="theme-init" strategy="beforeInteractive">{`
           (() => {
             try {
-              const stored = localStorage.getItem("theme");
               const cookieTheme = document.cookie
                 .split("; ")
                 .find((c) => c.startsWith("sharepad_theme="))
                 ?.split("=")[1];
-              const preferred = stored || cookieTheme || "system";
+              const preferred = cookieTheme === "light" || cookieTheme === "dark"
+                ? cookieTheme
+                : "system";
               const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
               const theme = preferred === "light" || preferred === "dark"
                 ? preferred

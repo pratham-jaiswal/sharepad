@@ -139,8 +139,7 @@ a {
 }
 
 .nav a:hover,
-.nav-more-trigger:hover,
-.theme-btn:hover {
+.nav-more-trigger:hover {
   color: var(--text);
   background: rgba(0, 0, 0, 0.07);
 }
@@ -282,8 +281,6 @@ textarea:focus {
   .nav a,
   .nav-more-trigger,
   .nav-more-menu,
-  .theme-toggle,
-  .theme-btn,
   .mdx-wrapper,
   .mdxeditor,
   .mdxeditor-toolbar,
@@ -311,31 +308,67 @@ textarea:focus {
 
 .theme-toggle {
   position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.2rem;
-  padding: 0.2rem;
+  flex: 0 0 auto;
+  width: 2.65rem;
+  height: 2.65rem;
+  padding: 0;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
-}
-
-.theme-btn {
-  position: relative;
-  z-index: 1;
-  padding: 0.38rem 0.62rem;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--text-soft);
-  font-weight: 600;
-  font-size: 0.78rem;
-}
-
-.theme-btn.active {
   color: var(--text);
-  border-color: transparent;
-  background: transparent;
+  transition: color 180ms ease, background-color 180ms ease,
+    border-color 180ms ease, transform 110ms ease;
+}
+
+.theme-toggle:hover {
+  background: var(--bg-elev);
+  border-color: color-mix(in srgb, var(--brand) 42%, var(--line));
+}
+
+.theme-toggle:active {
+  transform: scale(0.94);
+}
+
+.theme-toggle:disabled {
+  opacity: 0.52;
+  filter: saturate(0.55);
+  cursor: wait;
+  transform: none;
+}
+
+.theme-toggle svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  stroke-width: 1.8;
+}
+
+.theme-ink-definitions {
+  position: fixed;
+  inset: 0 auto auto 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  -webkit-clip-path: var(--sharepad-ink-clip);
+  clip-path: var(--sharepad-ink-clip);
+  animation: sharepad-ink-hold var(--sharepad-ink-duration) linear both;
+}
+
+@keyframes sharepad-ink-hold {
+  from { opacity: 1; }
+  to { opacity: 1; }
 }
 
 button {
@@ -354,7 +387,7 @@ button {
     transform 180ms ease;
 }
 
-button:hover:not(:disabled):not(.nav-more-trigger):not(.theme-btn) {
+button:hover:not(:disabled):not(.nav-more-trigger):not(.theme-toggle) {
   background: color-mix(in srgb, var(--brand) 86%, var(--text));
 }
 
